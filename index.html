@@ -2,43 +2,79 @@
 <html lang="es">
 
 <head>
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-1CFSC4PYZH"></script>
-<!-- Google Tag Manager -->
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-P4SSBHQ9');</script>
-<!-- End Google Tag Manager -->
-  
-  <!-- Google Analytics 4 -->
+  <!-- Owner / Admin Mode Detection (Excludes owner visits from GTM, GA4 & Visit Counter) -->
   <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag() { dataLayer.push(arguments); }
-    gtag('js', new Date());
-    gtag('config', 'G-1CFSC4PYZH');
-
-    // Enhanced Analytics Tracking
-    let scrollDepth = 0;
-    window.addEventListener('scroll', function () {
-      const scrollPercent = Math.round((window.scrollY / (document.body.scrollHeight - window.innerHeight)) * 100);
-      if (scrollPercent > scrollDepth && scrollPercent % 25 === 0) {
-        scrollDepth = scrollPercent;
-        gtag('event', 'scroll', {
-          'event_category': 'Engagement',
-          'event_label': scrollPercent + '%'
-        });
+    (function () {
+      var OWNER_KEY = 'ejs_owner_mode';
+      try {
+        var params = new URLSearchParams(window.location.search);
+        var adminParam = params.get('admin');
+        if (adminParam === 'excluir' || adminParam === '1' || adminParam === 'true') {
+          localStorage.setItem(OWNER_KEY, '1');
+          params.delete('admin');
+          if (window.history && window.history.replaceState) {
+            window.history.replaceState({}, '', window.location.pathname + (params.toString() ? '?' + params.toString() : '') + window.location.hash);
+          }
+        } else if (adminParam === '0' || adminParam === 'false') {
+          localStorage.removeItem(OWNER_KEY);
+          params.delete('admin');
+          if (window.history && window.history.replaceState) {
+            window.history.replaceState({}, '', window.location.pathname + (params.toString() ? '?' + params.toString() : '') + window.location.hash);
+          }
+        }
+        window.__EJS_IS_OWNER__ = localStorage.getItem(OWNER_KEY) === '1';
+      } catch (e) {
+        window.__EJS_IS_OWNER__ = false;
       }
-    });
+      if (window.__EJS_IS_OWNER__) {
+        window['ga-disable-G-1CFSC4PYZH'] = true;
+        window.gtag = function () {};
+      }
+    })();
+  </script>
 
-    let startTime = Date.now();
-    window.addEventListener('beforeunload', function () {
-      const timeSpent = Math.round((Date.now() - startTime) / 1000);
-      gtag('event', 'timing_complete', {
-        'name': 'time_on_page',
-        'value': timeSpent
+  <!-- Google Tag Manager & GA4 (Skipped in Owner Mode) -->
+  <script>
+    if (!window.__EJS_IS_OWNER__) {
+      var gaScript = document.createElement('script');
+      gaScript.async = true;
+      gaScript.src = 'https://www.googletagmanager.com/gtag/js?id=G-1CFSC4PYZH';
+      document.head.appendChild(gaScript);
+
+      (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+      new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+      j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+      'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+      })(window,document,'script','dataLayer','GTM-P4SSBHQ9');
+
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      window.gtag = gtag;
+      gtag('js', new Date());
+      gtag('config', 'G-1CFSC4PYZH');
+
+      // Enhanced Analytics Tracking
+      let scrollDepth = 0;
+      window.addEventListener('scroll', function () {
+        const scrollPercent = Math.round((window.scrollY / (document.body.scrollHeight - window.innerHeight)) * 100);
+        if (scrollPercent > scrollDepth && scrollPercent % 25 === 0) {
+          scrollDepth = scrollPercent;
+          gtag('event', 'scroll', {
+            'event_category': 'Engagement',
+            'event_label': scrollPercent + '%'
+          });
+        }
       });
-    });
+
+      let startTime = Date.now();
+      window.addEventListener('beforeunload', function () {
+        const timeSpent = Math.round((Date.now() - startTime) / 1000);
+        gtag('event', 'timing_complete', {
+          'name': 'time_on_page',
+          'value': timeSpent
+        });
+      });
+    }
   </script>
 
   <link rel="preload" as="image" href="images/cover.avif" />
@@ -977,6 +1013,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <!-- Multi-Language Engine -->
   <script src="translations.js"></script>
   <script src="i18n.js"></script>
+  <script src="owner-analytics.js" data-namespace="ejsstudios-ciclopear" data-site-label="CiclopeAr"></script>
 
   <script>
     document.getElementById('currentYear').textContent = new Date().getFullYear();
