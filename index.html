@@ -27,53 +27,22 @@
         window.__EJS_IS_OWNER__ = false;
       }
       if (window.__EJS_IS_OWNER__) {
-        window['ga-disable-G-1CFSC4PYZH'] = true;
+        window['ga-disable-G-6XEWJT05PQ'] = true;
         window.gtag = function () {};
       }
     })();
   </script>
 
-  <!-- Google Tag Manager & GA4 (Skipped in Owner Mode) -->
+  <!-- Google Tag Manager Master Container (Skipped in Owner Mode; manages GA4 G-6XEWJT05PQ) -->
   <script>
     if (!window.__EJS_IS_OWNER__) {
-      var gaScript = document.createElement('script');
-      gaScript.async = true;
-      gaScript.src = 'https://www.googletagmanager.com/gtag/js?id=G-1CFSC4PYZH';
-      document.head.appendChild(gaScript);
-
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = window.gtag || function () { dataLayer.push(arguments); };
       (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
       new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
       j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-      })(window,document,'script','dataLayer','GTM-P4SSBHQ9');
-
-      window.dataLayer = window.dataLayer || [];
-      function gtag() { dataLayer.push(arguments); }
-      window.gtag = gtag;
-      gtag('js', new Date());
-      gtag('config', 'G-1CFSC4PYZH');
-
-      // Enhanced Analytics Tracking
-      let scrollDepth = 0;
-      window.addEventListener('scroll', function () {
-        const scrollPercent = Math.round((window.scrollY / (document.body.scrollHeight - window.innerHeight)) * 100);
-        if (scrollPercent > scrollDepth && scrollPercent % 25 === 0) {
-          scrollDepth = scrollPercent;
-          gtag('event', 'scroll', {
-            'event_category': 'Engagement',
-            'event_label': scrollPercent + '%'
-          });
-        }
-      });
-
-      let startTime = Date.now();
-      window.addEventListener('beforeunload', function () {
-        const timeSpent = Math.round((Date.now() - startTime) / 1000);
-        gtag('event', 'timing_complete', {
-          'name': 'time_on_page',
-          'value': timeSpent
-        });
-      });
+      })(window,document,'script','dataLayer','GTM-WMCL6VWC');
     }
   </script>
 
@@ -347,7 +316,7 @@
 
 <body class="bg-emerald-950 text-slate-100 font-sans antialiased selection:bg-amber-500 selection:text-emerald-950">
 <!-- Google Tag Manager (noscript) -->
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-P4SSBHQ9"
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WMCL6VWC"
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
 
