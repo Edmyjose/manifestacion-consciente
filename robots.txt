@@ -2,7 +2,7 @@ User-agent: *
 Allow: /
 
 # Sitemap
-Sitemap: https://ciclopear.ejsstudios.com/sitemap.xml
+Sitemap: https://manifiesta.ejsstudios.com/sitemap.xml
 
 # Disallow common non-content directories
 Disallow: /admin/
